@@ -1,0 +1,342 @@
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #f1f5fa;
+  --card: #fbfcfe;
+  --text: #26344d;
+  --muted: #6b7a93;
+  --border: #dbe3ef;
+  --brand: #4a6fa5;
+  --hero: #4f74a8;
+  --hero2: #6c93bd;
+  --red-bg: #fbe6e6;
+  --red-tx: #9a3a3a;
+  --amb-bg: #fbf0d4;
+  --amb-tx: #7d5a14;
+  --grn-bg: #dff0e3;
+  --grn-tx: #2f6b3f;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141b26;
+    --card: #1c2635;
+    --text: #d5deec;
+    --muted: #8d9bb3;
+    --border: #2c3a50;
+    --brand: #8fb0dc;
+    --hero: #34507a;
+    --hero2: #3f6a8f;
+    --red-bg: #3d2a2e;
+    --red-tx: #e8b4b4;
+    --amb-bg: #3d3524;
+    --amb-tx: #e8d09a;
+    --grn-bg: #243a2d;
+    --grn-tx: #a6d6b4;
+    color-scheme: dark;
+  }
+}
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+}
+.container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2rem);
+}
+
+header {
+  background: linear-gradient(135deg, var(--hero), var(--hero2));
+  color: #fff;
+  padding: 1.25rem 0;
+}
+.lei {
+  color: #000;
+}
+header h1 {
+  margin: 0;
+  font-family: "Bytesized", "Courier New", monospace;
+  font-weight: 400;
+  font-size: 2.6rem;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.combined {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+.combined .metric {
+  padding: 0 1rem;
+  border-left: 1px solid var(--border);
+}
+.combined .metric:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.value-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.stat.value-card {
+  background: linear-gradient(135deg, var(--hero), var(--hero2));
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(79, 116, 168, 0.22);
+}
+.stat.value-card span {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+}
+.stat.value-card strong {
+  color: #fff;
+  font-size: 2rem;
+}
+@media (max-width: 700px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+  .combined {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .combined .metric {
+    border-left: 0;
+    padding: 0;
+  }
+}
+.stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+.stat span,
+.metric span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.stat strong,
+.metric strong {
+  font-size: 1.5rem;
+  color: var(--brand);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding-bottom: 2rem;
+}
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+.card {
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.card.sold {
+  opacity: 0.7;
+}
+.platform {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--brand);
+}
+.cat {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.card h2 {
+  text-wrap: balance;
+  font-weight: 700;
+  margin: 0;
+  font-size: 1.15rem;
+}
+.price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--brand);
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+.stock {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.game-cover {
+  width: min(34%, 96px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  align-self: center;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+.badge {
+  align-self: flex-start;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.badge.out {
+  background: var(--red-bg);
+  color: var(--red-tx);
+}
+.badge.low {
+  background: var(--amb-bg);
+  color: var(--amb-tx);
+}
+.badge.in {
+  background: var(--grn-bg);
+  color: var(--grn-tx);
+}
+main.container {
+  flex: 1;
+}
+header,
+footer {
+  flex-shrink: 0;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 0 2rem;
+  color: var(--muted);
+}
+.foot-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--brand);
+  font-family: "Bytesized", "Courier New", monospace;
+  font-size: 1.7rem;
+  line-height: 1.1;
+}
+.foot-brand .lei {
+  color: var(--text);
+}
+.foot-tag {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+}
+.foot p.legal {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  text-align: right;
+}
+
+@media (min-width: 1000px) {
+  header {
+    padding: 1.5rem 0;
+  }
+  header h1 {
+    font-size: clamp(2.8rem, 3.1vw, 3.6rem);
+  }
+  main.container {
+    display: flex;
+    flex-direction: column;
+  }
+  .summary {
+    gap: 1.25rem;
+    margin: 1.5rem 0;
+  }
+  .combined,
+  .stat {
+    padding: 1.25rem;
+  }
+  .stat span,
+  .metric span {
+    font-size: 1rem;
+  }
+  .stat strong,
+  .metric strong {
+    font-size: 1.85rem;
+  }
+  .stat.value-card strong {
+    font-size: clamp(2rem, 2.8vw, 2.8rem);
+  }
+  .grid {
+    flex: 1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 1.25rem;
+  }
+  .card {
+    min-height: 210px;
+    padding: clamp(1.2rem, 1.5vw, 1.8rem);
+    gap: 0.65rem;
+  }
+  .card h2 {
+    font-size: clamp(1.2rem, 1.45vw, 1.65rem);
+  }
+  .cat,
+  .badge,
+  .stock,
+  .platform {
+    font-size: 0.9rem;
+  }
+  .price {
+    font-size: clamp(1.35rem, 1.6vw, 1.85rem);
+  }
+  .game-cover {
+    width: clamp(96px, 9vw, 160px);
+    max-width: 36%;
+  }
+}
